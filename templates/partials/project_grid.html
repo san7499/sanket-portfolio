@@ -1,0 +1,223 @@
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+  {% for project in projects %}
+  <article class="glass-card p-4 flex flex-col justify-between group hover:-translate-y-1">
+    <div>
+      <!-- Top Visual Preview Window -->
+      <div class="w-full h-36 rounded-lg overflow-hidden border border-slate-700/70 bg-slate-900/90 mb-4 relative">
+        {% if project.preview_type == 'astrology' %}
+        <!-- GrahaVaani AI UI Mockup -->
+        <div class="w-full h-full bg-slate-100 text-slate-800 p-2.5 flex flex-col justify-between text-[9px]">
+          <div class="flex items-center justify-between border-b border-slate-300 pb-1">
+            <span class="font-bold text-slate-900">GrahaVaani AI</span>
+            <span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 font-semibold">Vedic Kundali</span>
+          </div>
+          <div class="grid grid-cols-12 gap-2 items-center my-auto py-1">
+            <div class="col-span-5 aspect-square border border-amber-500/70 bg-amber-50/70 flex items-center justify-center relative">
+              <div class="w-10 h-10 border border-amber-500 rotate-45"></div>
+              <span class="absolute text-[7px] font-bold text-amber-900">D1 Chart</span>
+            </div>
+            <div class="col-span-7 space-y-1.5">
+              <div class="p-1.5 rounded bg-blue-600 text-white text-[8px] leading-tight">
+                AI Astrologer: Lagna &amp; planetary transit analysis ready.
+              </div>
+              <div class="p-1.5 rounded bg-slate-200 text-slate-700 text-[8px]">
+                Swiss Ephemeris &bull; Lahiri Ayanamsa
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {% elif project.preview_type == 'agricare' %}
+        <!-- AgriCare Leaf Scan UI Mockup -->
+        <div class="w-full h-full bg-gradient-to-br from-emerald-950 via-slate-900 to-stone-900 p-2.5 flex items-center justify-between gap-2 text-[9px]">
+          <div class="w-1/3 space-y-1.5">
+            <span class="font-bold text-emerald-300 block">Leaf Scanning UI</span>
+            <div class="p-1.5 rounded bg-slate-800/90 border border-emerald-500/40 text-center text-emerald-400 font-mono text-[8px]">
+              EfficientNetB3
+            </div>
+          </div>
+          <div class="w-1/3 h-24 rounded-lg border-2 border-emerald-400/80 bg-emerald-900/30 flex items-center justify-center relative">
+            <svg class="w-10 h-10 text-emerald-400" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M17 8C8 10 5.9 16.17 3.82 21.34l1.89.66.95-2.3c.48.17.98.3 1.34.3C19 20 22 3 22 3c-1 2-8 2.25-13 3.25S2 11.5 2 13.5s1.75 3.75 1.75 3.75C7 8 17 8 17 8z"/>
+            </svg>
+          </div>
+          <div class="w-1/3 space-y-1">
+            <div class="p-1 rounded bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 font-semibold">Healthy 94.8%</div>
+            <div class="p-1 rounded bg-amber-500/20 border border-amber-500/40 text-amber-300">Early Blight</div>
+            <div class="p-1 rounded bg-rose-500/20 border border-rose-500/40 text-rose-300">Leaf Rust</div>
+          </div>
+        </div>
+
+        {% elif project.preview_type == 'health' %}
+        <!-- Multi-Modal Health Analyzer Mockup -->
+        <div class="w-full h-full bg-slate-100 text-slate-800 p-2.5 flex flex-col justify-between text-[9px]">
+          <div class="flex items-center justify-between border-b border-slate-300 pb-1">
+            <span class="font-bold text-slate-900">AI-Powered Multi-Modal Health Analyzer</span>
+          </div>
+          <div class="grid grid-cols-3 gap-2 items-center my-auto py-1">
+            <div class="h-20 rounded bg-white border border-slate-300 p-1.5 flex flex-col justify-between">
+              <span class="text-[7px] font-semibold text-slate-500">Vitals Trend</span>
+              <svg class="w-full h-10 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 60 24">
+                <polyline points="2,18 14,10 26,15 38,6 50,12 58,4" stroke-width="2"/>
+              </svg>
+            </div>
+            <div class="h-20 rounded bg-slate-900 p-1.5 flex flex-col items-center justify-center text-cyan-300">
+              <span class="text-[7px] uppercase tracking-wider mb-1">Scan CNN</span>
+              <div class="w-8 h-9 rounded border border-cyan-400/60 bg-cyan-950/60"></div>
+            </div>
+            <div class="h-20 rounded bg-white border border-slate-300 p-1.5 space-y-1">
+              <span class="text-[7px] font-semibold text-slate-500 block">NLP Clinical Notes</span>
+              <div class="h-1.5 bg-slate-300 rounded w-full"></div>
+              <div class="h-1.5 bg-blue-300 rounded w-4/5"></div>
+              <div class="h-1.5 bg-slate-300 rounded w-3/5"></div>
+            </div>
+          </div>
+        </div>
+
+        {% elif project.preview_type == 'fakenews' %}
+        <!-- Fake News Detection Mockup -->
+        <div class="w-full h-full bg-slate-100 text-slate-800 p-2.5 flex flex-col justify-between text-[9px]">
+          <div class="font-bold text-slate-900 border-b border-slate-300 pb-1">NLP Text Classifier</div>
+          <div class="grid grid-cols-12 gap-2 items-center my-auto">
+            <div class="col-span-7 space-y-1.5">
+              <div class="h-1.5 bg-slate-300 rounded w-full"></div>
+              <div class="h-1.5 bg-slate-300 rounded w-11/12"></div>
+              <div class="h-1.5 bg-slate-300 rounded w-4/5"></div>
+              <span class="inline-block px-2 py-0.5 rounded bg-blue-600 text-white text-[8px] font-semibold">TF-IDF Vectorizer</span>
+            </div>
+            <div class="col-span-5 flex flex-col items-center justify-center">
+              <div class="w-16 h-8 rounded-t-full border-4 border-t-emerald-500 border-l-rose-500 border-r-emerald-500"></div>
+              <div class="flex gap-2 text-[8px] font-bold mt-1">
+                <span class="text-rose-600">Fake</span>
+                <span class="text-emerald-600">Real</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {% elif project.preview_type == 'analytics' %}
+        <!-- Global E-Commerce Dashboard Mockup -->
+        <div class="w-full h-full bg-slate-950 text-slate-200 p-2.5 flex flex-col justify-between text-[9px]">
+          <div class="grid grid-cols-3 gap-1.5">
+            <div class="p-1.5 rounded bg-slate-900 border border-slate-800">
+              <span class="text-[7px] text-slate-400 block">Revenue</span>
+              <span class="font-bold text-emerald-400">$7,220</span>
+            </div>
+            <div class="p-1.5 rounded bg-slate-900 border border-slate-800">
+              <span class="text-[7px] text-slate-400 block">Orders</span>
+              <span class="font-bold text-blue-400">4,940</span>
+            </div>
+            <div class="p-1.5 rounded bg-slate-900 border border-slate-800">
+              <span class="text-[7px] text-slate-400 block">Growth</span>
+              <span class="font-bold text-cyan-400">59.93%</span>
+            </div>
+          </div>
+          <div class="h-14 rounded bg-slate-900/90 border border-slate-800 p-1.5 flex items-end gap-1.5">
+            <div class="w-1/6 h-5 bg-blue-500/70 rounded-t"></div>
+            <div class="w-1/6 h-8 bg-blue-500/80 rounded-t"></div>
+            <div class="w-1/6 h-6 bg-emerald-500/80 rounded-t"></div>
+            <div class="w-1/6 h-10 bg-blue-500 rounded-t"></div>
+            <div class="w-1/6 h-7 bg-emerald-500 rounded-t"></div>
+            <div class="w-1/6 h-11 bg-cyan-400 rounded-t"></div>
+          </div>
+        </div>
+
+        {% elif project.preview_type == 'linkmini' %}
+        <!-- LinkMini URL Shortener Mockup -->
+        <div class="w-full h-full bg-gradient-to-br from-teal-400/85 via-cyan-400/80 to-indigo-400/85 p-3 flex items-center justify-center">
+          <div class="w-4/5 rounded-xl bg-white/30 backdrop-blur-md border border-white/50 p-2.5 text-center shadow-md space-y-1.5">
+            <div class="text-[10px] font-extrabold text-white tracking-wide">🔗 URL Shortener</div>
+            <div class="w-full py-1 px-2 rounded bg-white/90 text-[8px] text-slate-500 text-left truncate">
+              https://example.com/very-long-link...
+            </div>
+            <div class="w-full py-1 rounded bg-indigo-600 text-white text-[8px] font-bold">
+              ⚡ Shorten URL
+            </div>
+          </div>
+        </div>
+
+        {% elif project.preview_type == 'weather' %}
+        <!-- Weather Forecasting Dashboard Mockup -->
+        <div class="w-full h-full bg-gradient-to-b from-sky-500 to-blue-700 p-2.5 flex flex-col justify-between text-white text-[9px]">
+          <div class="text-center font-bold tracking-wide text-[10px]">Weather Dashboard</div>
+          <div class="mx-auto w-4/5 space-y-1">
+            <div class="py-0.5 px-2 rounded bg-white text-slate-600 text-[8px]">Pune, Maharashtra</div>
+            <div class="grid grid-cols-2 gap-1">
+              <div class="py-0.5 rounded bg-blue-500 text-center font-semibold text-[8px]">Search</div>
+              <div class="py-0.5 rounded bg-slate-800/80 text-center font-semibold text-[8px]">Current Location</div>
+            </div>
+          </div>
+          <div class="flex items-center justify-around pt-1 border-t border-white/25 text-[8px]">
+            <span>☀️ 29°C Clear</span>
+            <span>💧 58% Humidity</span>
+            <span>💨 4.2 m/s</span>
+          </div>
+        </div>
+
+        {% else %}
+        <!-- Food Delivery Web App Mockup -->
+        <div class="w-full h-full bg-slate-100 text-slate-800 p-2.5 flex flex-col justify-between text-[9px]">
+          <div class="flex items-center justify-between border-b border-slate-300 pb-1">
+            <span class="font-bold text-slate-900">Food Delivery</span>
+            <span class="px-1.5 py-0.5 rounded bg-orange-500 text-white text-[7px] font-bold">Live Cart</span>
+          </div>
+          <div class="grid grid-cols-3 gap-1.5 my-auto py-1">
+            <div class="p-1.5 rounded bg-white border border-slate-200 text-center">
+              <div class="w-7 h-7 mx-auto rounded-full bg-amber-400/80 mb-1"></div>
+              <span class="text-[8px] font-bold text-slate-800">$9.90</span>
+            </div>
+            <div class="p-1.5 rounded bg-white border border-slate-200 text-center">
+              <div class="w-7 h-7 mx-auto rounded-full bg-rose-400/80 mb-1"></div>
+              <span class="text-[8px] font-bold text-slate-800">$7.90</span>
+            </div>
+            <div class="p-1.5 rounded bg-slate-900 text-white flex flex-col justify-between">
+              <span class="text-[7px] text-slate-400">Checkout</span>
+              <span class="text-[8px] font-bold text-emerald-400">$17.80</span>
+            </div>
+          </div>
+        </div>
+        {% endif %}
+      </div>
+
+      <!-- Project Title & Summary -->
+      <h2 class="text-base font-bold text-white leading-snug group-hover:text-blue-400 transition-colors">
+        {{ project.title }}
+      </h2>
+      <p class="text-xs sm:text-[13px] text-slate-300 mt-1.5 leading-relaxed">
+        {{ project.description }}
+      </p>
+    </div>
+
+    <!-- Bottom Tech Badges & Action Links -->
+    <div class="mt-4 pt-3 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex flex-wrap items-center gap-1.5">
+        {% for item in project.tech %}
+        <span class="px-2 py-0.5 rounded-md bg-slate-800/90 border border-slate-700 text-[11px] font-medium text-slate-200">
+          {{ item }}
+        </span>
+        {% endfor %}
+      </div>
+
+      {% if project.live_url %}
+      <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-blue-600/20 border border-blue-500/40 text-[11px] font-semibold text-blue-300">
+        <a href="{{ project.live_url }}" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">
+          Live Demo
+        </a>
+        <span class="text-slate-500">&amp;</span>
+        <a href="{{ project.github_url }}" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">
+          GitHub
+        </a>
+      </div>
+      {% else %}
+      <a href="{{ project.github_url }}" target="_blank" rel="noopener noreferrer"
+         class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-[11px] font-semibold text-slate-200 transition-colors">
+        <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
+          <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+        </svg>
+        <span>GitHub</span>
+      </a>
+      {% endif %}
+    </div>
+  </article>
+  {% endfor %}
+</div>

@@ -1,0 +1,183 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}About | Sanket Khapake{% endblock %}
+
+{% block content %}
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch my-auto">
+
+  <!-- Left Identity Card -->
+  <div class="lg:col-span-4 glass-card-emerald p-6 flex flex-col justify-between">
+    <div>
+      <!-- Framed Portrait -->
+      <div class="mx-auto max-w-[220px] rounded-xl p-1.5 bg-slate-900/75 border border-slate-500/40 shadow-xl">
+        <div class="aspect-[4/5] w-full rounded-lg overflow-hidden bg-white">
+          <img
+            src="{% static profile.photo_static_path %}"
+            alt="{{ profile.name }}"
+            class="w-full h-full object-cover object-top"
+          />
+        </div>
+      </div>
+
+      <!-- Name & Role -->
+      <div class="text-center mt-5">
+        <h1 class="text-2xl font-extrabold tracking-wide text-white uppercase">
+          {{ profile.name }}
+        </h1>
+        <p class="text-sm font-semibold text-blue-400 mt-0.5">
+          {{ profile.role }}
+        </p>
+      </div>
+
+      <!-- Direct Details -->
+      <ul class="mt-6 space-y-3 text-sm text-slate-200">
+        <li class="flex items-center gap-3">
+          <svg class="w-4 h-4 text-slate-400 shrink-0" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"/>
+          </svg>
+          <span>{{ profile.location }}</span>
+        </li>
+        <li class="flex items-center gap-3">
+          <svg class="w-4 h-4 text-slate-400 shrink-0" fill="currentColor" viewBox="0 0 20 20">
+            <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"/>
+            <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"/>
+          </svg>
+          <a href="mailto:{{ profile.email }}" class="hover:text-blue-400 transition-colors break-all">
+            {{ profile.email }}
+          </a>
+        </li>
+        <li class="flex items-center gap-3">
+          <svg class="w-4 h-4 text-slate-400 shrink-0" fill="currentColor" viewBox="0 0 20 20">
+            <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"/>
+          </svg>
+          <a href="tel:+917499158307" class="hover:text-blue-400 transition-colors">
+            {{ profile.phone }}
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Bottom Social Handles -->
+    <div class="mt-6 pt-4 border-t border-slate-700/70 space-y-2 text-sm">
+      <div class="flex items-center gap-2">
+        <span class="font-semibold text-white">GitHub:</span>
+        <a href="{{ profile.github_url }}" target="_blank" rel="noopener noreferrer" class="text-slate-300 hover:text-blue-400 transition-colors">
+          {{ profile.github_handle }}
+        </a>
+      </div>
+      <div class="flex items-center gap-2">
+        <span class="font-semibold text-white">LinkedIn:</span>
+        <a href="{{ profile.linkedin_url }}" target="_blank" rel="noopener noreferrer" class="text-slate-300 hover:text-blue-400 transition-colors">
+          {{ profile.linkedin_handle }}
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right Column: Philosophy + Experience & Education -->
+  <div class="lg:col-span-8 flex flex-col gap-6">
+
+    <!-- Top Philosophy Card -->
+    <div class="glass-card p-6 sm:p-7">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+        <h2 class="text-lg sm:text-xl font-bold tracking-wide uppercase">
+          <span class="text-blue-400">ABOUT ME</span>
+          <span class="text-slate-400 font-normal"> / </span>
+          <span class="text-slate-100">ENGINEERING PHILOSOPHY</span>
+        </h2>
+
+        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-emerald-950/70 border border-emerald-500/40 text-emerald-400 text-xs font-semibold tracking-wider uppercase">
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          ONLINE
+        </span>
+      </div>
+
+      <p class="text-slate-300 text-sm sm:text-[15px] leading-relaxed">
+        I am an Information Technology graduate (B.E. IT Honours in Data Science, Zeal College of Engineering and Research, Pune, 2022–2026, CGPA 7.85/10) specializing in building reliable, scalable systems. With a strong foundation in Python, Object-Oriented Programming, SQL, and Linux, I focus on bridging Backend Engineering with applied AI/ML to craft impactful digital solutions.
+      </p>
+    </div>
+
+    <!-- Bottom Two-Column Split -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 flex-1">
+
+      <!-- Experience & Internships Card -->
+      <div class="glass-card p-6 flex flex-col justify-between">
+        <div>
+          <h3 class="text-base sm:text-lg font-bold tracking-wide text-slate-100 uppercase mb-5">
+            EXPERIENCE &amp; INTERNSHIPS
+          </h3>
+
+          <div class="space-y-5">
+            <!-- Internship 1 -->
+            <div>
+              <h4 class="text-base font-bold text-white">AI &amp; Machine Learning Intern</h4>
+              <div class="flex flex-wrap items-center gap-2 mt-1.5 mb-2.5">
+                <span class="px-2.5 py-0.5 rounded bg-slate-800/90 border border-slate-700 text-xs text-slate-300">
+                  Shentinelix Sphere Pvt. Ltd.
+                </span>
+                <span class="px-2.5 py-0.5 rounded bg-slate-800/90 border border-slate-700 text-xs text-slate-300">
+                  Sep 2025 – Dec 2025
+                </span>
+              </div>
+              <ul class="list-disc list-inside text-sm text-slate-300 space-y-1">
+                <li>Engineered modular preprocessing and predictive workflows.</li>
+              </ul>
+            </div>
+
+            <!-- Internship 2 -->
+            <div>
+              <h4 class="text-base font-bold text-white">Web Development Intern (MERN Stack)</h4>
+              <div class="flex flex-wrap items-center gap-2 mt-1.5 mb-2.5">
+                <span class="px-2.5 py-0.5 rounded bg-slate-800/90 border border-slate-700 text-xs text-slate-300">
+                  Edunet Foundation, EY GDS &amp; AICTE
+                </span>
+                <span class="px-2.5 py-0.5 rounded bg-slate-800/90 border border-slate-700 text-xs text-slate-300">
+                  Feb 2025 – Mar 2025
+                </span>
+              </div>
+              <ul class="list-disc list-inside text-sm text-slate-300 space-y-1">
+                <li>Collaborated on Agile sprints to design REST APIs.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Education & Training Card -->
+      <div class="glass-card p-6 flex flex-col justify-between">
+        <div>
+          <h3 class="text-base sm:text-lg font-bold tracking-wide text-slate-100 uppercase mb-5">
+            EDUCATION &amp; TRAINING
+          </h3>
+
+          <div class="space-y-6">
+            <!-- Degree -->
+            <div>
+              <h4 class="text-base font-bold text-white leading-snug">
+                B.E. Information Technology (Honours in Data Science)
+              </h4>
+              <p class="text-sm text-slate-300 mt-1.5 leading-relaxed">
+                Zeal College of Engineering and Research, Pune, 2022 – 2026, CGPA: 7.85/10
+              </p>
+            </div>
+
+            <!-- Training -->
+            <div>
+              <h4 class="text-base font-bold text-white leading-snug">
+                Data Science &amp; Python Software Training
+              </h4>
+              <p class="text-sm text-slate-300 mt-1.5 leading-relaxed">
+                Fullstack Guru, Pune,<br />
+                Sep 2025 – Mar 2026
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+{% endblock %}

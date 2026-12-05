@@ -1,0 +1,85 @@
+{% extends 'base.html' %}
+
+{% block title %}Projects & Systems | Sanket Khapake{% endblock %}
+
+{% block content %}
+<div class="space-y-6 my-auto" x-data="{ activeTab: 'all' }">
+
+  <!-- Header & Filter Bar -->
+  <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+    <div>
+      <h1 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-white uppercase">
+        FEATURED PROJECTS &amp; SYSTEMS
+      </h1>
+      <p class="text-slate-300 text-sm sm:text-base mt-1.5">
+        End-to-end applications, intelligent systems, and data-driven solutions.
+      </p>
+    </div>
+
+    <!-- Interactive HTMX Filter Pills -->
+    <div class="flex flex-wrap items-center gap-2">
+      <button
+        type="button"
+        @click="activeTab = 'all'"
+        hx-get="{% url 'filter_projects' %}?category=all"
+        hx-target="#project-grid-container"
+        hx-swap="innerHTML"
+        :class="activeTab === 'all'
+          ? 'bg-blue-600/30 border-blue-400 text-white shadow-[0_0_15px_rgba(59,130,246,0.35)]'
+          : 'bg-slate-900/70 border-slate-700/80 text-slate-300 hover:text-white hover:border-slate-500'"
+        class="px-4 py-1.5 rounded-full border text-xs sm:text-sm font-medium transition-all"
+      >
+        All
+      </button>
+
+      <button
+        type="button"
+        @click="activeTab = 'ai_ml'"
+        hx-get="{% url 'filter_projects' %}?category=ai_ml"
+        hx-target="#project-grid-container"
+        hx-swap="innerHTML"
+        :class="activeTab === 'ai_ml'
+          ? 'bg-blue-600/30 border-blue-400 text-white shadow-[0_0_15px_rgba(59,130,246,0.35)]'
+          : 'bg-slate-900/70 border-slate-700/80 text-slate-300 hover:text-white hover:border-slate-500'"
+        class="px-4 py-1.5 rounded-full border text-xs sm:text-sm font-medium transition-all"
+      >
+        AI / ML
+      </button>
+
+      <button
+        type="button"
+        @click="activeTab = 'full_stack'"
+        hx-get="{% url 'filter_projects' %}?category=full_stack"
+        hx-target="#project-grid-container"
+        hx-swap="innerHTML"
+        :class="activeTab === 'full_stack'
+          ? 'bg-blue-600/30 border-blue-400 text-white shadow-[0_0_15px_rgba(59,130,246,0.35)]'
+          : 'bg-slate-900/70 border-slate-700/80 text-slate-300 hover:text-white hover:border-slate-500'"
+        class="px-4 py-1.5 rounded-full border text-xs sm:text-sm font-medium transition-all"
+      >
+        Full-Stack
+      </button>
+
+      <button
+        type="button"
+        @click="activeTab = 'data'"
+        hx-get="{% url 'filter_projects' %}?category=data"
+        hx-target="#project-grid-container"
+        hx-swap="innerHTML"
+        :class="activeTab === 'data'
+          ? 'bg-blue-600/30 border-blue-400 text-white shadow-[0_0_15px_rgba(59,130,246,0.35)]'
+          : 'bg-slate-900/70 border-slate-700/80 text-slate-300 hover:text-white hover:border-slate-500'"
+        class="px-4 py-1.5 rounded-full border text-xs sm:text-sm font-medium transition-all"
+      >
+        Data Analytics
+      </button>
+    </div>
+  </div>
+
+  <!-- Project Cards Grid -->
+  <div id="project-grid-container">
+    {% include 'partials/project_grid.html' %}
+  </div>
+
+</div>
+{% endblock %}
